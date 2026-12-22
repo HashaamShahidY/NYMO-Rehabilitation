@@ -1,0 +1,15 @@
+# dependencies and build output
+node_modules/
+.next/
+.next-wp/
+dist/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local tooling
+.claude/
+.vercel/
+.env*.local
+.DS_Store
+Thumbs.db

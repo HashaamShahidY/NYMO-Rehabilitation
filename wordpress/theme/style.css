@@ -1,0 +1,13 @@
+/*
+Theme Name: NYMO Rehabilitation
+Theme URI: https://nymorehabilitation.co.uk/
+Author: Nymo Health Ltd
+Description: The NYMO Rehabilitation website (case management software for injury rehabilitation), packaged as a theme. The pages, design and interactive screens are pre-built from the NYMO Rehabilitation Next.js project; the theme serves them at their own addresses and emails Book a Demo enquiries. Page text is changed in the project, then a new theme zip is built and uploaded.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: Proprietary
+Text Domain: nymo-rehabilitation
+*/
+
+/* The site's own styles are in _next/static (built from the Next.js project). */
