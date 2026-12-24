@@ -283,7 +283,7 @@ export const INNER: InnerPage[] = [
     meta: "Case management software for brain and spinal injury rehabilitation. Follow goals, therapies, support teams, equipment and long-term reviews in one record.",
     lead: "Case management software for brain and spinal injury rehabilitation: goals, therapies, support teams, equipment and reviews, over months or years.",
     mock: "brain", step: 5, eyebrow: "Brain and spinal injury",
-    tl: [3, "Long-term reviews are planned from the start, so none are missed when the case is quiet."],
+    tl: [3, "Long-term reviews are planned from the start, so they stay in view when the case is quiet."],
     section: { h2: "Follow therapy, support, equipment and reviews together",
       p: ["Rehabilitation for a person with a brain injury, or for someone with a spinal injury, often continues for years. Therapy, daily support and equipment all affect each other.", "NYMO shows them side by side, with the goals the client has chosen and the date each part will be reviewed."],
       ticks: ["Keep therapy, support and equipment on one case record", "See equipment that needs a service, a repair or a new assessment", "Plan long-term reviews and see them coming"] },

@@ -23,10 +23,12 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={atkinson.variable} suppressHydrationWarning>
+    <html lang="en-GB" className={atkinson.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Mark JS as available before first paint so reveal/animation styles apply without a flash */}
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        {/* Without JavaScript: open every FAQ answer and list the workflow steps in full */}
+        <noscript><style dangerouslySetInnerHTML={{ __html: ".faq-item .ans{grid-template-rows:1fr!important}.wf-all{display:block!important}" }} /></noscript>
       </head>
       <body>
         {children}

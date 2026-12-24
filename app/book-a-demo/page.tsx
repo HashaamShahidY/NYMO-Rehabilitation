@@ -45,8 +45,12 @@ export default function BookDemo() {
           {/* Brief: protect client details. This sits above the fields. */}
           <p className="form-warn" role="note"><Icon name="alert" />Please do not include client or claim details in this form.</p>
           {/* data-endpoint receives the form; data-verify checks the phone and email first. Next API routes here, PHP in the WordPress theme */}
-          {/* method="post": if the script never loads, details must not end up in the page address */}
-          <form data-demo-form="" noValidate data-endpoint={process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "/api/enquiry/"} data-verify={process.env.NEXT_PUBLIC_VERIFY_BASE ?? "/api/verify/"} method="post" action="/thank-you/">
+          {/* method="post": if the script never loads, details must not end up in the page address.
+              The button starts disabled and the script turns it on: a plain submit would reach nobody,
+              so it must never look as if it worked (QA: it used to land on the thank-you page). */}
+          <p className="setup-line" data-setup="" hidden><b>Your setup:</b> <span></span></p>
+          <noscript><p className="form-warn">This form needs JavaScript. Please call us on <span style={{ whiteSpace: "nowrap" }}>{SITE.phone}</span> instead.</p></noscript>
+          <form data-demo-form="" noValidate data-endpoint={process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "/api/enquiry/"} data-verify={process.env.NEXT_PUBLIC_VERIFY_BASE ?? "/api/verify/"} method="post" action="/book-a-demo/">
             <div className="err-summary" tabIndex={-1} role="alert"><b>There is a problem</b><ul></ul></div>
             <Field id="name" label="Full name" type="text" ac="name" ph="Alex Morgan" />
             <Field id="business" label="Business name" type="text" ac="organization" ph="Alder Rehabilitation" />
@@ -54,11 +58,11 @@ export default function BookDemo() {
             <Field id="email" label="Email address" type="email" ac="email" ph="alex@yourcompany.co.uk" />
             <p className="field-hint" data-email-hint="" role="status" hidden>Did you mean <button type="button"></button>?</p>
             {["website", "source_page", "source_button", "intent", "campaign", "package"].map((n) => <input key={n} type="hidden" name={n} />)}
-            <div className="form-foot"><button type="submit" className="btn btn-primary"><span>Send my details</span><Icon name="arrow" /></button>
+            <div className="form-foot"><button type="submit" className="btn btn-primary" disabled data-needs-js=""><span>Send my details</span><Icon name="arrow" /></button>
               <p className="privacy-note"><Icon name="lock" /><span>We only use your details to contact you about NYMO. See our <A href="/privacy-policy/">privacy policy</A> and <A href="/terms/">website terms</A>.</span></p></div>
           </form>
           {/* Second step, shown by lib/core/verify.js when code verification is switched on */}
-          <form className="verify" data-verify-panel="" noValidate hidden method="post" action="/thank-you/">
+          <form className="verify" data-verify-panel="" noValidate hidden method="post" action="/book-a-demo/">
             <p className="verify-step" data-v="step"></p>
             <h3 tabIndex={-1} data-v="title"></h3>
             <p data-v="text"></p>

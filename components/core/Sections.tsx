@@ -51,13 +51,14 @@ export function CardLink({ c, i }: { c: Card; i: number }) {
   );
 }
 
-export function FeatureCard({ c, i }: { c: Card; i: number }) {
+/** self: the page the card is on. A card about this page gets no link back to itself. */
+export function FeatureCard({ c, i, self }: { c: Card; i: number; self?: string }) {
   return (
     <article className="card reveal" style={vars({ "--d": i })}>
       <span className="num" aria-hidden="true">{pad(i + 1)}</span>
       {c.icon ? <span className="ic"><Icon name={c.icon} /></span> : null}
       <h3>{c.t}</h3><p>{c.p}</p>
-      <A className="link-arrow" href={c.l[1]}>{c.l[0]}<span className="sr"> ({c.t})</span><Icon name="arrow" /></A>
+      {c.l[1] === self ? null : <A className="link-arrow" href={c.l[1]}>{c.l[0]}<span className="sr"> ({c.t})</span><Icon name="arrow" /></A>}
     </article>
   );
 }
@@ -124,6 +125,8 @@ export function Stepper({ start = 0, withCta = true, pale = false }: { start?: n
         <div className="step-detail" id="wf-panel" role="tabpanel" aria-labelledby={`wf-${start}`} aria-live="polite" style={z2}>
           <span className="n">{pad(start + 1)}</span><div><b>{w[0]}</b><p>{w[1]}</p></div><span className="pill who">{w[2]}</span>
         </div>
+        {/* Every step's wording is in the page itself, for search and AI crawlers and for visitors without JavaScript */}
+        <ol className="wf-all" hidden>{WORKFLOW.map((s) => <li key={s[0]}><b>{s[0]}:</b> {s[1]}</li>)}</ol>
         {withCta ? <div className="btn-row" style={{ marginTop: 32, ...z2 }}><a className="btn btn-white" href="/book-a-demo/">Book a Demo<Icon name="arrow" /></a></div> : null}
       </div>
     </div></section>
@@ -196,8 +199,8 @@ export const IntegrationLogos = () => (
   </div>
 );
 
-export const FeatureGrid = ({ idx }: { idx: number[] }) => (
-  <div className="g3">{idx.map((n, k) => <FeatureCard key={n} c={FEATURES[n]} i={k} />)}</div>
+export const FeatureGrid = ({ idx, self }: { idx: number[]; self?: string }) => (
+  <div className="g3">{idx.map((n, k) => <FeatureCard key={n} c={FEATURES[n]} i={k} self={self} />)}</div>
 );
 
 /* ---------------- inner-page hero + related ---------------- */

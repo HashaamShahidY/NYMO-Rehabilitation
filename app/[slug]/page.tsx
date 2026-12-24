@@ -68,7 +68,7 @@ export default async function InnerPage({ params }: Props) {
       {p.features.length ? (
         <section className="sec sec-pale" aria-labelledby="f-h"><div className="wrap">
           <SecHead eb="Features" h2={COPY.featuresH2} id="f-h" />
-          <FeatureGrid idx={p.features} />
+          <FeatureGrid idx={p.features} self={p.slug} />
         </div></section>
       ) : null}
       <Related slugs={p.related} />

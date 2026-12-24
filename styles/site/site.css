@@ -602,3 +602,13 @@ input:checked+.tick{background:var(--primary);border-color:var(--primary);color:
   .stage-note .ctl.compact li b{font-size:11px;color:var(--muted);white-space:normal}
   .stage-note .ctl.compact li.now b{font-size:11px;color:var(--navy);white-space:normal}
 }
+
+/* ---------- QA fixes ---------- */
+/* The headline and lead are the main content: show them at once (brief: main content under 2.5s on
+   mobile). Only the parts after them fade in. */
+h1.rise,.lead.rise{animation:none}
+.btn:disabled{opacity:.6;cursor:not-allowed;box-shadow:none;transform:none}
+.setup-line{color:#4B5B6B;margin:0 0 18px;padding:12px 14px;border-radius:10px;background:#F0F6F2;border:1px solid var(--line);font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.setup-line b{color:var(--navy)}
+.wf-all{margin:24px 0 0;padding-left:20px;color:#dbe6ee}
+.wf-all b{color:#fff}

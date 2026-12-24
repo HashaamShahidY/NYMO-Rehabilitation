@@ -252,7 +252,7 @@ export function SharingScreen() {
         </fieldset>
         <button type="button" className="mini-btn" data-sh-go=""><Icon name="mail" /><span>Release to both at the same time</span></button>
         <ol className="tl share-log" data-sh-log="" aria-live="polite" aria-relevant="additions">
-          <li><b>1 Dec</b><span>Assessment report released to both parties. Opened by the insurer 1 Dec, by the solicitor 2 Dec</span></li>
+          <li><b>5 Oct</b><span>Assessment report released to both parties. Opened by the insurer 5 Oct, by the solicitor 6 Oct</span></li>
         </ol>
       </div>
     </div>
@@ -321,7 +321,7 @@ export function CaseloadScreen() {
             <ul className="team">
               {TEAM.map(([n, skill, c, cap, fit]) => (
                 <li key={n}><span><b>{n}</b><small>{skill}</small></span>
-                  <span className="team-load"><span className="load-bar" aria-hidden="true"><i style={{ width: `${(c / cap) * 100}%` }} /></span><small><b data-load="">{c}</b> of {cap} cases</small></span>
+                  <span className="team-load"><span className="load-bar" aria-hidden="true"><i style={{ width: `${(c / cap) * 100}%` }} /></span><small><b data-load="" data-cap={cap}>{c}</b> of {cap} cases</small></span>
                   {fit ? <button type="button" className="mini-btn" data-allocate={n}><span>Allocate</span><span className="sr"> to {n}</span></button> : <StatusPill state="hold" text="Near capacity" />}</li>
               ))}
             </ul>
@@ -346,7 +346,7 @@ const WEEK: [when: string, what: string, where: string][] = [
   ["Mon 21 Dec · 10:00", "Home visit · P. Tran", "Reading"],
   ["Tue 22 Dec · 14:00", "Team call · M. Odell", "Zoom"],
   ["Wed 23 Dec · 09:30", "Report writing", "Time blocked out"],
-  ["Mon 4 Jan · 11:00", "Review · P. Tran", "Outlook invite sent"],
+  ["Thu 24 Dec · 11:00", "Review · M. Odell", "Outlook invite sent"],
 ];
 export function IndependentScreen() {
   return (
@@ -458,7 +458,7 @@ export function BrainScreen() {
 /* ---------------- 12. Multidisciplinary team: updates become actions ---------------- */
 const UPDATES: [who: string, role: string, when: string, text: string, action: string, owner: string][] = [
   ["M. Reid", "Physiotherapist", "Today", "Transfers are steadier. Ready to try the car next.", "Plan a car transfer session", "M. Reid · 8 Jan"],
-  ["S. Yusuf", "Occupational therapist", "Fri", "The kitchen rail is loose and needs fixing before Monday.", "Repair kitchen rail", "Equipment supplier · 23 Dec"],
+  ["S. Yusuf", "Occupational therapist", "Fri", "The kitchen rail is loose and needs fixing before Christmas.", "Repair kitchen rail", "Equipment supplier · 23 Dec"],
   ["B. Carrow", "Support worker", "Thu", "Two good mornings in a row using the new routine card.", "Share routine card with weekend staff", "B. Carrow · 24 Dec"],
 ];
 export function MdtScreen() {

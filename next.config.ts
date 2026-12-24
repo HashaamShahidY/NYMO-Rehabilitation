@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Photos and logos keep their file names, so let browsers reuse them for a week, not for good
+        source: "/:dir(images|integrations)/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+      {
         // Staging copies on *.vercel.app must not compete with the real domain in search
         source: "/:path*",
         has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],

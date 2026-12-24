@@ -59,6 +59,6 @@ export const CONTACT_ERRORS: Record<string, string> = {
   phone_country: "Enter a UK telephone number, starting with 0 or +44",
   phone_premium: "Enter a standard mobile or landline number. We cannot use premium, 084, 087 or 070 numbers",
   phone_mobile: "Enter a mobile number, so we can send it a code",
-  email_format: "Enter an email address in the correct format, like name@clinic.co.uk",
+  email_format: "Enter an email address in the correct format, like name@company.co.uk",
   email_domain: "Check the part after the @. That address cannot receive email",
 };
